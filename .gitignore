@@ -1,0 +1,24 @@
+# Visual Studio / .NET build & user files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Logs & local configuration / secrets
+[Ll]og/
+[Ll]ogs/
+*.log
+.env
+*.pfx
+*.snk
+appsettings.Development.json
+settings.json
