@@ -389,9 +389,9 @@ namespace EmailSender
             tlpRight.Margin = new Padding(0);
             tlpRight.Name = "tlpRight";
             tlpRight.RowCount = 3;
-            tlpRight.RowStyles.Add(new RowStyle(SizeType.Percent, 62F));
+            tlpRight.RowStyles.Add(new RowStyle(SizeType.Percent, 48F));
             tlpRight.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
-            tlpRight.RowStyles.Add(new RowStyle(SizeType.Percent, 38F));
+            tlpRight.RowStyles.Add(new RowStyle(SizeType.Percent, 52F));
             tlpRight.TabIndex = 1;
             // 
             // grpCompose
@@ -511,6 +511,7 @@ namespace EmailSender
             flpButtons.Name = "flpButtons";
             flpButtons.Padding = new Padding(0, 4, 4, 0);
             flpButtons.TabIndex = 1;
+            flpButtons.WrapContents = false;
             // 
             // btnSend
             // 
@@ -615,11 +616,11 @@ namespace EmailSender
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1220, 785);
+            ClientSize = new Size(1260, 860);
             Controls.Add(tlpRoot);
             Controls.Add(statusStrip);
             Font = new Font("Segoe UI", 9.75F);
-            MinimumSize = new Size(1060, 700);
+            MinimumSize = new Size(1120, 720);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gửi Email qua Gmail SMTP – Vũ Tuấn Kiệt (25520966)";
