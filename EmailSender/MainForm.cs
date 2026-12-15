@@ -136,7 +136,7 @@ public partial class MainForm : Form
 
     private void RemoveSelectedAttachments()
     {
-        foreach (ListViewItem item in lvAttachments.SelectedItems)
+        foreach (ListViewItem item in lvAttachments.SelectedItems.Cast<ListViewItem>().ToList())
             lvAttachments.Items.Remove(item);
         UpdateTotalSize();
     }
@@ -375,7 +375,7 @@ public partial class MainForm : Form
         string email = txtEmail.Text.Trim();
         string password = txtPassword.Text.Replace(" ", string.Empty);
 
-        if (!MailboxAddress.TryParse(email, out _) || !email.Contains('@'))
+        if (!IsValidEmailAddress(email))
             return Invalid("Vui lòng nhập địa chỉ Gmail hợp lệ để đăng nhập.", txtEmail);
         if (password.Length == 0)
             return Invalid("Vui lòng nhập App Password (16 ký tự) của tài khoản Gmail.", txtPassword);
@@ -416,13 +416,24 @@ public partial class MainForm : Form
         return true;
     }
 
+    private static bool IsValidEmailAddress(string text)
+    {
+        if (!MailboxAddress.TryParse(text, out MailboxAddress? parsed))
+            return false;
+        int at = parsed.Address.IndexOf('@');
+        if (at <= 0 || at == parsed.Address.Length - 1)
+            return false;
+        string domain = parsed.Address[(at + 1)..];
+        return domain.Contains('.') && !domain.StartsWith('.') && !domain.EndsWith('.');
+    }
+
     private static bool TryParseAddresses(string text, out List<MailboxAddress> result, out string? invalid)
     {
         result = [];
         invalid = null;
         foreach (string part in text.Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
-            if (!MailboxAddress.TryParse(part, out MailboxAddress? address) || !address.Address.Contains('@'))
+            if (!MailboxAddress.TryParse(part, out MailboxAddress? address) || !IsValidEmailAddress(address.Address))
             {
                 invalid = part;
                 return false;
