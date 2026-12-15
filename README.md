@@ -19,7 +19,7 @@
 - **Nhật ký giao tiếp SMTP trực tiếp (`UiProtocolLogger`)**:
   - Ghi rõ từng bước `220` → `EHLO` → `STARTTLS` → `EHLO` → `AUTH` (tự động che mật khẩu bằng `********`) → `MAIL FROM` → `RCPT TO` → `DATA` → `250 OK` → `QUIT`.
   - Hỗ trợ **Xem MIME** (xem trước cấu trúc RFC 5322 / MIME trước khi gửi) và **Lưu log...** ra tệp `.txt`.
-- **An toàn thông tin:** App Password **không** được lưu vào mã nguồn hay tệp cấu hình trên đĩa (`settings.json` chỉ lưu email, tên hiển thị, máy chủ và cổng).
+- **An toàn thông tin:** App Password **không** được lưu vào mã nguồn hay đẩy lên GitHub. Nếu bật **Nhớ trên máy này**, mật khẩu chỉ được mã hoá cục bộ bằng **Windows DPAPI** (`ProtectedData`) trong `%AppData%\EmailSender\settings.json`.
 
 ## Cấu trúc mã nguồn
 ```

@@ -36,7 +36,9 @@ namespace EmailSender
             txtEmail = new TextBox();
             lblPassword = new Label();
             txtPassword = new TextBox();
+            flpPasswordOpts = new FlowLayoutPanel();
             chkShowPassword = new CheckBox();
+            chkRememberPassword = new CheckBox();
             lblDisplayName = new Label();
             txtDisplayName = new TextBox();
             lblHost = new Label();
@@ -87,6 +89,7 @@ namespace EmailSender
             grpAttach.SuspendLayout();
             tlpAttach.SuspendLayout();
             flpAttachButtons.SuspendLayout();
+            flpPasswordOpts.SuspendLayout();
             tlpRight.SuspendLayout();
             grpCompose.SuspendLayout();
             tlpCompose.SuspendLayout();
@@ -145,7 +148,7 @@ namespace EmailSender
             tlpAccount.Controls.Add(txtEmail, 1, 0);
             tlpAccount.Controls.Add(lblPassword, 0, 1);
             tlpAccount.Controls.Add(txtPassword, 1, 1);
-            tlpAccount.Controls.Add(chkShowPassword, 1, 2);
+            tlpAccount.Controls.Add(flpPasswordOpts, 1, 2);
             tlpAccount.Controls.Add(lblDisplayName, 0, 3);
             tlpAccount.Controls.Add(txtDisplayName, 1, 3);
             tlpAccount.Controls.Add(lblHost, 0, 4);
@@ -200,15 +203,35 @@ namespace EmailSender
             txtPassword.TabIndex = 1;
             txtPassword.UseSystemPasswordChar = true;
             // 
+            // flpPasswordOpts
+            // 
+            flpPasswordOpts.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            flpPasswordOpts.AutoSize = true;
+            flpPasswordOpts.Controls.Add(chkShowPassword);
+            flpPasswordOpts.Controls.Add(chkRememberPassword);
+            flpPasswordOpts.Margin = new Padding(0);
+            flpPasswordOpts.Name = "flpPasswordOpts";
+            flpPasswordOpts.TabIndex = 2;
+            flpPasswordOpts.WrapContents = false;
+            // 
             // chkShowPassword
             // 
-            chkShowPassword.Anchor = AnchorStyles.Left;
             chkShowPassword.AutoSize = true;
+            chkShowPassword.Margin = new Padding(3, 3, 10, 3);
             chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.TabIndex = 2;
+            chkShowPassword.TabIndex = 0;
             chkShowPassword.Text = "Hiện mật khẩu";
             chkShowPassword.UseVisualStyleBackColor = true;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+            // 
+            // chkRememberPassword
+            // 
+            chkRememberPassword.AutoSize = true;
+            chkRememberPassword.Margin = new Padding(3);
+            chkRememberPassword.Name = "chkRememberPassword";
+            chkRememberPassword.TabIndex = 1;
+            chkRememberPassword.Text = "Nhớ trên máy này";
+            chkRememberPassword.UseVisualStyleBackColor = true;
             // 
             // lblDisplayName
             // 
@@ -635,6 +658,8 @@ namespace EmailSender
             tlpAttach.ResumeLayout(false);
             tlpAttach.PerformLayout();
             flpAttachButtons.ResumeLayout(false);
+            flpPasswordOpts.ResumeLayout(false);
+            flpPasswordOpts.PerformLayout();
             tlpRight.ResumeLayout(false);
             grpCompose.ResumeLayout(false);
             tlpCompose.ResumeLayout(false);
@@ -658,7 +683,9 @@ namespace EmailSender
         private TextBox txtEmail;
         private Label lblPassword;
         private TextBox txtPassword;
+        private FlowLayoutPanel flpPasswordOpts;
         private CheckBox chkShowPassword;
+        private CheckBox chkRememberPassword;
         private Label lblDisplayName;
         private TextBox txtDisplayName;
         private Label lblHost;

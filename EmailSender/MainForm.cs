@@ -25,7 +25,9 @@ public partial class MainForm : Form
         string envEmail = Environment.GetEnvironmentVariable("GMAIL_USER") ?? string.Empty;
         string envPass = Environment.GetEnvironmentVariable("GMAIL_APP_PASSWORD") ?? string.Empty;
         txtEmail.Text = string.IsNullOrWhiteSpace(_settings.Email) ? envEmail : _settings.Email;
-        txtPassword.Text = envPass;
+        string savedPass = _settings.GetAppPassword();
+        txtPassword.Text = string.IsNullOrWhiteSpace(envPass) ? savedPass : envPass;
+        chkRememberPassword.Checked = _settings.RememberAppPassword || !string.IsNullOrEmpty(savedPass);
         txtDisplayName.Text = _settings.DisplayName;
         txtHost.Text = string.IsNullOrWhiteSpace(_settings.SmtpHost) ? "smtp.gmail.com" : _settings.SmtpHost;
         cboSecurity.SelectedIndex = _settings.SecurityIndex is 0 or 1 ? _settings.SecurityIndex : 0;
@@ -483,6 +485,7 @@ public partial class MainForm : Form
         _settings.SmtpHost = txtHost.Text.Trim();
         _settings.Port = (int)numPort.Value;
         _settings.SecurityIndex = cboSecurity.SelectedIndex;
+        _settings.SetAppPassword(txtPassword.Text, chkRememberPassword.Checked);
         _settings.Save();
     }
 
